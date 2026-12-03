@@ -1,19 +1,37 @@
+
 import { Link } from 'react-router-dom'
 import { Star } from 'lucide-react'
-import { formatRating, posterUrl, formatDate } from '../utils'
 
 export default function MovieCard({ movie }) {
+  const hasPoster = movie.Poster && movie.Poster !== 'N/A'
+  const hasRating = movie.imdbRating && movie.imdbRating !== 'N/A'
+
   return (
-    <Link to={`/movie/${movie.id}`} className="movie-card">
+    <Link to={`/movie/${movie.imdbID}`} className="movie-card">
       <div className="poster-wrap">
-        {movie.poster_path
-          ? <img src={posterUrl(movie.poster_path)} alt={`${movie.title || movie.name} poster`} loading="lazy" />
-          : <div className="poster-placeholder">No poster available</div>}
-        <span className="rating-pill"><Star size={13} fill="currentColor" /> {formatRating(movie.vote_average)}</span>
+        {hasPoster ? (
+          <img
+            src={movie.Poster}
+            alt={`${movie.Title} poster`}
+            loading="lazy"
+          />
+        ) : (
+          <div className="poster-placeholder">
+            No poster available
+          </div>
+        )}
+
+        {hasRating && (
+          <span className="rating-pill">
+            <Star size={13} fill="currentColor" />
+            {movie.imdbRating}
+          </span>
+        )}
       </div>
+
       <div className="movie-card-info">
-        <h3>{movie.title || movie.name}</h3>
-        <p>{formatDate(movie.release_date || movie.first_air_date)}</p>
+        <h3>{movie.Title}</h3>
+        <p>{movie.Year}</p>
       </div>
     </Link>
   )
