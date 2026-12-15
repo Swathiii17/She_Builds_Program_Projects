@@ -1,10 +1,11 @@
 
-name: Deploy Movie Explorer Projects
+name: Deploy All She Builds Projects
 
 on:
   push:
     branches:
       - main
+  workflow_dispatch:
 
 permissions:
   contents: read
@@ -16,50 +17,124 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - name: Checkout
+      - name: Checkout Repository
         uses: actions/checkout@v4
 
-      - name: Setup Node
+      - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
-          cache: npm
-          cache-dependency-path: |
-            movie_explorer/package-lock.json
-            cinescope-movie-explorer/package-lock.json
 
-      # Existing Movie Explorer
-      - name: Install old project dependencies
-        working-directory: movie_explorer
-        run: npm ci
-
-      - name: Build old project
-        working-directory: movie_explorer
-        run: npm run build
-        env:
-          VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
-
-      # New CineScope project
-      - name: Install CineScope dependencies
-        working-directory: cinescope-movie-explorer
-        run: npm ci
-
-      - name: Build CineScope
-        working-directory: cinescope-movie-explorer
-        run: npm run build
-        env:
-          VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
-
-      # Prepare both projects for deployment
-      - name: Prepare site
+      - name: Prepare Deployment Folder
         run: |
-          mkdir -p site/movie_explorer
-          mkdir -p site/cinescope-movie-explorer
+          mkdir -p site
 
-          cp -r movie_explorer/dist/* site/movie_explorer/
-          cp -r cinescope-movie-explorer/dist/* site/cinescope-movie-explorer/
+      - name: Build and Copy All Projects
+        run: |
+          projects=(
+            "Weather_Check"
+            "cinescope-movie-explorer"
+            "income_and_expense_tracker"
+            "movie_explorer"
+            "novacart-ecommerce"
+          )
 
-      - name: Upload Pages artifact
+          for project in "${projects[@]}"; do
+            echo "Processing $project..."
+
+            if [ ! -d "$project" ]; then
+              echo "$project folder not found. Skipping."
+              continue
+            fi
+
+            mkdir -p "site/$project"
+
+            if [ -f "$project/package.json" ]; then
+
+              echo "Installing dependencies for $project"
+
+              npm --prefix "$project" install
+
+              if node -e "const p=require('./$project/package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then
+
+                if node -e "const p=require('./$project/package.json'); process.exit(p.dependencies?.vite || p.devDependencies?.vite ? 0 : 1)"; then
+                  npm --prefix "$project" run build -- --base="/She_Builds_Program_Projects/$project/"
+                else
+                  PUBLIC_URL="/She_Builds_Program_Projects/$project/" npm --prefix "$project" run build
+                fi
+
+                if [ -d "$project/dist" ]; then
+                  cp -r "$project/dist/." "site/$project/"
+                elif [ -d "$project/build" ]; then
+                  cp -r "$project/build/." "site/$project/"
+                else
+                  echo "No dist or build folder found for $project"
+                  exit 1
+                fi
+
+              else
+                echo "No build script found. Copying project files."
+                cp -r "$project/." "site/$project/"
+              fi
+
+            else
+              echo "Static project: copying files."
+              cp -r "$project/." "site/$project/"
+            fi
+          done
+
+      - name: Copy Expense Tracker HTML
+        run: |
+          cp expense_tracker.html site/
+
+      - name: Create Project Home Page
+        run: |
+          cat > site/index.html <<'EOF'
+          <!DOCTYPE html>
+          <html>
+          <head>
+            <title>She Builds Projects</title>
+            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <style>
+              body {
+                font-family: Arial, sans-serif;
+                background: #f3f7f3;
+                padding: 40px;
+                text-align: center;
+              }
+              h1 { color: #285943; }
+              .projects {
+                max-width: 600px;
+                margin: 30px auto;
+              }
+              a {
+                display: block;
+                padding: 16px;
+                margin: 12px;
+                background: white;
+                color: #285943;
+                text-decoration: none;
+                border-radius: 10px;
+                box-shadow: 0 2px 8px #ddd;
+              }
+              a:hover { background: #dceee1; }
+            </style>
+          </head>
+          <body>
+            <h1>My She Builds Projects</h1>
+            <div class="projects">
+              <a href="./Weather_Check/">Weather Check</a>
+              <a href="./cinescope-movie-explorer/">CineScope Movie Explorer</a>
+              <a href="./income_and_expense_tracker/">Income and Expense Tracker</a>
+              <a href="./movie_explorer/">Movie Explorer</a>
+              <a href="./novacart-ecommerce/">NovaCart E-commerce</a>
+              <a href="./expense_tracker.html">Expense Tracker</a>
+            </div>
+          </body>
+          </html>
+          EOF
+
+      - name: Upload GitHub Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
