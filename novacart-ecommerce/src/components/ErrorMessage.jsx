@@ -1,0 +1,1 @@
+export default function ErrorMessage({message,onRetry}){return <div className="state"><h3>Something went wrong</h3><p>{message}</p>{onRetry&&<button className="button dark" onClick={onRetry}>Try again</button>}</div>}

@@ -1,0 +1,2 @@
+import {Link,NavLink} from 'react-router-dom';import {ShoppingBag,Leaf} from 'lucide-react';import {useCart} from '../context/CartContext';
+export default function Navbar(){const {itemCount}=useCart();return <header className="navbar"><div className="nav-inner"><Link to="/" className="brand"><span className="brand-icon"><Leaf size={17}/></span>nova<span>cart.</span></Link><nav><NavLink to="/" end>Discover</NavLink><NavLink to="/cart" className="bag-link"><ShoppingBag size={17}/> Bag <b>{itemCount}</b></NavLink></nav></div></header>}

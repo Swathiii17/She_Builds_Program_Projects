@@ -1,0 +1,1 @@
+export default function Footer(){return <footer className="footer"><strong>nova<span>cart.</span></strong><span>Thoughtful finds for everyday living.</span><span>Built with React · Fake Store API</span></footer>}
