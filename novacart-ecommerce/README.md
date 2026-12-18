@@ -1,40 +1,145 @@
-# NovaCart — E-Commerce Storefront
+# NovaCart – E-Commerce Storefront
 
-A responsive React storefront using the free Fake Store API.
+## Project Overview
+
+NovaCart is a responsive e-commerce storefront developed using React. It allows users to browse products, search and filter items, view product details, and manage their shopping cart through a simple and user-friendly interface.
+
+The application fetches product information from the Fake Store API and provides a smooth shopping experience across desktop, tablet and mobile devices.
+
+## Live Demo
+
+[**View NovaCart – E-Commerce Storefront**](YOUR_DEPLOYED_WEBSITE_URL)
+
+## Screenshots
+
+### Desktop View
+
+![NovaCart Desktop View](screenshots/desktop.png)
+
+### Mobile View
+
+![NovaCart Mobile View](screenshots/mobile.png)
 
 ## Features
-- API-powered product listing and product detail pages
-- Search, category filter and price sorting
-- Add to cart, remove items and update quantities
-- Cart badge, calculated totals and localStorage persistence
-- Loading, error, empty-cart and 404 states
-- Responsive mobile, tablet and desktop layout
 
-## Tech stack
-React, Vite, React Router, Context API, JavaScript, CSS, Fake Store API.
+- Display products dynamically fetched from the Fake Store API.
+- Product cards with images, names, prices and ratings.
+- View detailed product information.
+- Add products to the shopping cart.
+- Increase and decrease product quantities.
+- Remove products from the cart.
+- Display the live cart item count in the navigation bar.
+- Calculate individual item totals and the grand total.
+- Search products by title.
+- Filter products by category.
+- Sort products by price (low to high and high to low).
+- Display loading indicators while fetching products.
+- Handle API errors with user-friendly messages.
+- Maintain cart data using LocalStorage.
+- Display an empty cart message with a Continue Shopping option.
+- Responsive design for mobile, tablet and desktop screens.
+- Page navigation using React Router.
+- Custom 404 page for invalid routes.
 
-## Run locally
+## Technologies Used
+
+- React.js – Building reusable UI components.
+- JavaScript (ES6+) – Application logic and functionality.
+- HTML5 – Application structure.
+- CSS3 – Styling and responsive layouts.
+- React Hooks – Managing state and side effects using useState and useEffect.
+- React Router DOM – Client-side routing and navigation.
+- Context API – Sharing cart data across components.
+- Fake Store API – Fetching product information.
+- LocalStorage – Persisting cart information.
+- Vite – Development server and build tool.
+- Git and GitHub – Version control and project hosting.
+
+## API Integration
+
+The application uses the Fake Store API to retrieve product information.
+
+**API Base URL:** https://fakestoreapi.com
+
+**Endpoints:**
+
+- `GET /products` – Fetch all products.
+- `GET /products/:id` – Fetch individual product details.
+- `GET /products/categories` – Fetch available product categories.
+- `GET /products/category/:categoryName` – Fetch products by category.
+
+## Project Structure
+
+```text
+novacart-ecommerce/
+│
+├── public/
+│
+├── src/
+│   ├── assets/
+│   ├── components/
+│   ├── context/
+│   ├── pages/
+│   ├── App.jsx
+│   ├── main.jsx
+│   └── index.css
+│
+├── index.html
+├── package.json
+├── package-lock.json
+├── vite.config.js
+└── README.md
+```
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Swathiii17/She_Builds_Program_Projects.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd novacart-ecommerce
+```
+
+3. Install dependencies:
+
 ```bash
 npm install
+```
+
+4. Start the development server:
+
+```bash
 npm run dev
 ```
 
-## Production build
-```bash
-npm run build
-npm run preview
-```
+5. Open the local URL displayed in the terminal to view the application.
 
-## API endpoints
-- `https://fakestoreapi.com/products`
-- `https://fakestoreapi.com/products/categories`
-- `https://fakestoreapi.com/products/:id`
+## Responsive Design
 
-## Deployment
-Deploy to Vercel or Netlify. Build command: `npm run build`; output directory: `dist`.
+NovaCart is designed to work across different screen sizes using responsive CSS layouts, Flexbox, Grid and media queries.
 
-## AI usage note
-AI assistance was used to help create the initial project structure, React components and styling. Review and understand every component before submission.
+## Future Enhancements
 
-## Before submitting
-Add mobile and desktop screenshots, your public GitHub repository URL, and deployed live URL. Build a meaningful commit history as required by the assignment.
+- Wishlist functionality.
+- Checkout form and order summary.
+- Pagination for product listings.
+- Dark mode.
+- Improved product recommendations.
+- Additional product filters.
+
+## Project Information
+
+**Project Name:** NovaCart – E-Commerce Storefront
+
+**Developer:** Swathika P
+
+**Program:** HCL She Builds Program
+
+**Project Type:** Individual React Milestone Project
+
+**Checkpoint:** After Completing React
