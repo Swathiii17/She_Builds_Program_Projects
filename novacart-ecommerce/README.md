@@ -8,13 +8,14 @@ The application fetches product information from the Fake Store API and provides
 
 ## Live Demo
 
-[**View NovaCart – E-Commerce Storefront**](YOUR_DEPLOYED_WEBSITE_URL)
+[**View NovaCart – E-Commerce Storefront**]([YOUR_DEPLOYED_WEBSITE_URL](https://swathiii17.github.io/She_Builds_Program_Projects/novacart-ecommerce/))
 
 ## Screenshots
 
 ### Desktop View
 
-![NovaCart Desktop View](screenshots/desktop.png)
+![NovaCart Desktop View](<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/31b7bec2-ad40-4eef-84f9-c558ce909dd3" />
+)
 
 ### Mobile View
 
