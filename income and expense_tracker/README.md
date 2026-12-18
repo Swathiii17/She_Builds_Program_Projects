@@ -51,7 +51,7 @@ income and expense tracker/
 
 ## Live Demo
 
-[View Pennywise – Income & Expense Tracker](https://swathiii17.github.io/She_Builds_Program_Projects/income%20and%20expense%20tracker/index.html)
+[View Pennywise – Income & Expense Tracker](https://swathiii17.github.io/She_Builds_Program_Projects/income%20and%20expense_tracker/index.html)
 
 ## Installation and Setup
 
@@ -64,7 +64,7 @@ git clone https://github.com/Swathiii17/She_Builds_Program_Projects.git
 2. Navigate to the project directory:
 
 ```bash
-cd "She_Builds_Program_Projects/income and expense tracker"
+cd "She_Builds_Program_Projects/income and expense_tracker"
 ```
 
 3. Open `index.html` in a modern web browser.
