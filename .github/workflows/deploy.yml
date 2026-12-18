@@ -17,130 +17,252 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
+      # 1. Checkout repository
       - name: Checkout Repository
         uses: actions/checkout@v4
 
+      # 2. Setup Node.js
       - name: Setup Node.js
         uses: actions/setup-node@v4
         with:
           node-version: 20
 
+      # 3. Create deployment folder
       - name: Prepare Deployment Folder
-        run: |
-          mkdir -p site
+        run: mkdir -p site
 
+      # 4. Build and copy all projects
       - name: Build and Copy All Projects
+        env:
+          VITE_OMDB_API_KEY: ${{ secrets.VITE_OMDB_API_KEY }}
         run: |
           projects=(
             "Weather_Check"
             "cinescope-movie-explorer"
-            "income_and_expense_tracker"
+            "income and expense tracker"
             "movie_explorer"
             "novacart-ecommerce"
           )
 
           for project in "${projects[@]}"; do
-            echo "Processing $project..."
+
+            echo "================================"
+            echo "Processing: $project"
+            echo "================================"
 
             if [ ! -d "$project" ]; then
-              echo "$project folder not found. Skipping."
-              continue
+              echo "ERROR: $project folder not found!"
+              exit 1
             fi
 
             mkdir -p "site/$project"
 
             if [ -f "$project/package.json" ]; then
 
-              echo "Installing dependencies for $project"
+              echo "Installing dependencies..."
 
-              npm --prefix "$project" install
+              if [ -f "$project/package-lock.json" ]; then
+                npm --prefix "$project" ci
+              else
+                npm --prefix "$project" install
+              fi
 
-              if node -e "const p=require('./$project/package.json'); process.exit(p.scripts?.build ? 0 : 1)"; then
+              HAS_BUILD=$(node -e "const p=require('./$project/package.json'); console.log(p.scripts?.build ? 'yes' : 'no')")
 
-                if node -e "const p=require('./$project/package.json'); process.exit(p.dependencies?.vite || p.devDependencies?.vite ? 0 : 1)"; then
+              if [ "$HAS_BUILD" = "yes" ]; then
+
+                IS_VITE=$(node -e "const p=require('./$project/package.json'); console.log(p.dependencies?.vite || p.devDependencies?.vite ? 'yes' : 'no')")
+
+                if [ "$IS_VITE" = "yes" ]; then
+
+                  echo "Building Vite project..."
+
                   npm --prefix "$project" run build -- --base="/She_Builds_Program_Projects/$project/"
+
                 else
+
+                  echo "Building non-Vite project..."
+
                   PUBLIC_URL="/She_Builds_Program_Projects/$project/" npm --prefix "$project" run build
+
                 fi
 
                 if [ -d "$project/dist" ]; then
+
                   cp -r "$project/dist/." "site/$project/"
+
                 elif [ -d "$project/build" ]; then
+
                   cp -r "$project/build/." "site/$project/"
+
                 else
-                  echo "No dist or build folder found for $project"
+
+                  echo "ERROR: Build output not found for $project"
                   exit 1
+
                 fi
 
               else
-                echo "No build script found. Copying project files."
+
+                echo "No build script. Copying static files..."
                 cp -r "$project/." "site/$project/"
+
               fi
 
             else
-              echo "Static project: copying files."
+
+              echo "Static HTML/CSS/JS project..."
               cp -r "$project/." "site/$project/"
+
             fi
+
+            if [ ! -f "site/$project/index.html" ]; then
+              echo "WARNING: $project does not contain index.html"
+            fi
+
+            echo "Completed: $project"
+
           done
 
+      # 5. Copy root-level Expense Tracker
       - name: Copy Expense Tracker HTML
         run: |
           cp expense_tracker.html site/
+          echo "Expense Tracker copied successfully"
 
+      # 6. Create main homepage
       - name: Create Project Home Page
         run: |
           cat > site/index.html <<'EOF'
           <!DOCTYPE html>
-          <html>
+          <html lang="en">
           <head>
-            <title>She Builds Projects</title>
-            <meta name="viewport" content="width=device-width, initial-scale=1">
+            <meta charset="UTF-8">
+            <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+            <title>She Builds | My Projects</title>
+
             <style>
+              * {
+                box-sizing: border-box;
+              }
+
               body {
+                margin: 0;
+                padding: 40px 20px;
                 font-family: Arial, sans-serif;
                 background: #f3f7f3;
-                padding: 40px;
+                color: #263d31;
                 text-align: center;
               }
-              h1 { color: #285943; }
-              .projects {
-                max-width: 600px;
-                margin: 30px auto;
+
+              h1 {
+                color: #285943;
+                margin-bottom: 10px;
               }
+
+              .subtitle {
+                color: #718078;
+                margin-bottom: 35px;
+              }
+
+              .projects {
+                max-width: 650px;
+                margin: auto;
+              }
+
               a {
                 display: block;
-                padding: 16px;
-                margin: 12px;
+                padding: 18px;
+                margin: 14px 0;
                 background: white;
                 color: #285943;
                 text-decoration: none;
-                border-radius: 10px;
-                box-shadow: 0 2px 8px #ddd;
+                border-radius: 12px;
+                font-weight: bold;
+                box-shadow: 0 3px 10px #00000010;
+                transition: 0.2s;
               }
-              a:hover { background: #dceee1; }
+
+              a:hover {
+                background: #dceee1;
+                transform: translateY(-3px);
+              }
+
+              footer {
+                margin-top: 45px;
+                color: #829087;
+                font-size: 13px;
+              }
             </style>
           </head>
+
           <body>
+
             <h1>My She Builds Projects</h1>
+
+            <p class="subtitle">
+              A collection of projects developed during the HCL She Builds Program.
+            </p>
+
             <div class="projects">
-              <a href="./Weather_Check/">Weather Check</a>
-              <a href="./cinescope-movie-explorer/">CineScope Movie Explorer</a>
-              <a href="./income_and_expense_tracker/">Income and Expense Tracker</a>
-              <a href="./movie_explorer/">Movie Explorer</a>
-              <a href="./novacart-ecommerce/">NovaCart E-commerce</a>
-              <a href="./expense_tracker.html">Expense Tracker</a>
+
+              <a href="./Weather_Check/">
+                Weather Check
+              </a>
+
+              <a href="./cinescope-movie-explorer/">
+                CineScope Movie Explorer
+              </a>
+
+              <a href="./income%20and%20expense%20tracker/">
+                Pennywise - Income & Expense Tracker
+              </a>
+
+              <a href="./movie_explorer/">
+                Movie Explorer
+              </a>
+
+              <a href="./novacart-ecommerce/">
+                NovaCart E-commerce
+              </a>
+
+              <a href="./expense_tracker.html">
+                Expense Tracker
+              </a>
+
             </div>
+
+            <footer>
+              Developed as part of HCL She Builds Program
+            </footer>
+
           </body>
           </html>
           EOF
 
-      - name: Upload GitHub Pages Artifact
+      # 7. Verify deployment files
+      - name: Verify Deployment Files
+        run: |
+          echo "Checking generated website..."
+
+          find site -maxdepth 2 -name "index.html" -o -name "expense_tracker.html"
+
+          test -f site/index.html
+          test -f site/expense_tracker.html
+
+          echo "Deployment files verified!"
+
+      # 8. Upload GitHub Pages artifact
+      - name: Upload Pages Artifact
         uses: actions/upload-pages-artifact@v3
         with:
           path: site
 
+  # 9. Deploy to GitHub Pages
   deploy:
     needs: build
+
     runs-on: ubuntu-latest
 
     environment:
