@@ -1,41 +1,101 @@
-# Pennywise — Income & Expense Tracker
+# Pennywise – Income & Expense Tracker
 
-A responsive personal finance tracker built with **HTML5, CSS3 and vanilla JavaScript (ES6+)**.
+## Project Overview
+
+Pennywise is a responsive, browser-based income and expense tracker developed using HTML5, CSS3 and Vanilla JavaScript (ES6+). It helps users record their income and expenses, monitor their available balance and manage their financial transactions in one place.
 
 ## Features
-- Add, edit and delete income or expense transactions.
-- Live total income, total expenses and available balance.
-- Form validation with helpful error messages.
-- Search, filter by type and sort by date.
-- Data persistence using browser `localStorage`.
-- Category-wise expense overview.
-- Light/dark theme toggle.
-- Export transactions to CSV.
-- Responsive layout for mobile, tablet and desktop.
 
-## Run locally
-1. Download or clone this project.
-2. Keep `index.html`, `style.css` and `script.js` in the same folder.
-3. Open `index.html` in a modern browser. No server or package installation is required.
+- Add income and expense transactions.
+- View total income, total expenses and available balance.
+- Display all transactions with visually distinct income and expense entries.
+- Edit and delete transactions.
+- Search transactions by description.
+- Filter transactions by type.
+- Sort transactions by date.
+- Categorize transactions.
+- Validate form inputs and display error messages.
+- Display an empty-state message when no transactions are available.
+- Save transaction details using browser LocalStorage.
+- Toggle between light and dark themes.
+- Export transaction records as CSV.
+- Responsive layout for mobile, tablet and desktop devices.
 
-## Data storage
-Transactions and the selected theme are saved in the browser's `localStorage` on the current device and browser. Clearing browser storage will remove the saved data.
+## Technologies Used
 
-## Technologies
-- HTML5 semantic elements and accessible form labels
-- CSS Grid, Flexbox, media queries and CSS variables
-- JavaScript ES6+, DOM events, array methods, template literals and localStorage
+- HTML5 – Semantic page structure and accessible forms.
+- CSS3 – Styling, Flexbox, Grid and responsive layouts.
+- JavaScript (ES6+) – DOM manipulation, event handling, validation and calculations.
+- LocalStorage – Saving transaction data in the browser.
+- Git and GitHub – Version control and project hosting.
 
-## AI assistance
-AI assistance was used to help plan the interface, generate an initial implementation and review/debug the code. The project was checked against the milestone requirements. The student should read and understand the code and customize it before submission.
+## Project Structure
 
-## GitHub and deployment
-Create a repository and push these files. For GitHub Pages, open **Settings → Pages**, select **Deploy from a branch**, choose the `main` branch and `/ (root)`, then save. The published URL will appear in the Pages settings after deployment.
+```text
+income and expense tracker/
+│
+├── index.html
+├── style.css
+├── script.js
+├── README.md
+└── screenshots/
+    ├── dashboard.png
+    └── transactions.png
+```
 
-## Suggested commit sequence
-- `Initial responsive tracker layout`
-- `Add transaction form and validation`
-- `Implement summary calculations and localStorage`
-- `Add search, filters, edit and delete`
-- `Add category overview, theme and CSV export`
-- `Complete README and deployment`
+## Screenshots
+
+<img width="1366" height="695" alt="img1" src="https://github.com/user-attachments/assets/27d65b69-d4e5-4ffb-bc32-bb74da21a559" />
+
+<img width="1366" height="688" alt="img2" src="https://github.com/user-attachments/assets/c653ff70-c263-4694-a5c4-3699888b2efa" />
+
+## Live Demo
+
+[View Pennywise – Income & Expense Tracker](https://swathiii17.github.io/She_Builds_Program_Projects/income%20and%20expense%20tracker/index.html)
+
+## Installation and Setup
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/Swathiii17/She_Builds_Program_Projects.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd "She_Builds_Program_Projects/income and expense tracker"
+```
+
+3. Open `index.html` in a modern web browser.
+
+No additional dependencies or server installation are required.
+
+## Data Storage
+
+The application uses browser LocalStorage to maintain transaction records and the selected theme. Data remains available on the same browser and device. Clearing browser storage will remove the saved information.
+
+## Responsive Design
+
+The application uses CSS Flexbox, Grid and media queries to provide a responsive user interface across mobile phones, tablets and desktop screens.
+
+## Future Enhancements
+
+- Monthly financial reports.
+- Budget planning and spending limits.
+- Interactive financial charts.
+- Savings goals and progress tracking.
+
+## Project Information
+
+**Project Name:** Pennywise – Income & Expense Tracker
+
+**Developer:** Swathika P
+
+**Program:** HCL She Builds Program
+
+**Project Type:** Individual Milestone Project
+
+**Checkpoint:** HTML, CSS and JavaScript
+
+
