@@ -39,7 +39,7 @@ jobs:
           projects=(
             "Weather_Check"
             "cinescope-movie-explorer"
-            "income and expense tracker"
+            "income and expense_tracker"
             "movie_explorer"
             "novacart-ecommerce"
           )
