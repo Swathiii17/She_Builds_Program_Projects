@@ -14,8 +14,9 @@ The application fetches product information from the Fake Store API and provides
 
 ### Desktop View
 
-![NovaCart Desktop View](<img width="1366" height="768" alt="image" src="https://github.com/user-attachments/assets/31b7bec2-ad40-4eef-84f9-c558ce909dd3" />
-)
+<img width="1350" height="685" alt="image" src="https://github.com/user-attachments/assets/6d70aaa1-22c3-41fc-a78e-30342afc58ee" />
+
+<img width="1365" height="686" alt="image" src="https://github.com/user-attachments/assets/84b6238d-4c0e-49fa-9f99-a8f6dcb269b3" />
 
 ### Mobile View
 
